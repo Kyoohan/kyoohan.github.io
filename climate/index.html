@@ -93,7 +93,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div id="toast" role="status"><strong></strong><span></span></div>
 <div class="sheet" id="start"><div class="card">
   <h1>기후 원인 대작전</h1>
-  <p>두 게이트 중 기후변화의 원인이 적힌 쪽으로 병사들을 이끄세요. 빨리 답할수록 병사가 많이 늘어납니다. 정답만으로는 부족해요. 함정과 폭탄을 피하고 적을 조준해 보스 셋을 이겨야 해요. 한 판은 3분 정도예요.</p>
+  <p>기후변화의 원인이 적힌 보기를 아래 버튼으로 고르세요. 빨리 맞힐수록 게이트가 바로 날아와 병사가 더 많이 늘어납니다. 정답만으로는 부족해요. 함정과 폭탄을 피하고 적을 조준해 보스 셋을 이겨야 해요. 한 판은 3분 정도예요.</p>
   <div class="rule"><div><b>올바른 원인</b>파란색, 병사 증가</div><div><b>잘못된 원인</b>빨간색, 병사 감소</div></div>
   <fieldset class="modes"><label><input type="radio" name="mode" id="m-quiz" value="quiz" checked><b>퀴즈 모드</b>통과할 때 색이 공개돼요</label><label><input type="radio" name="mode" id="m-easy" value="easy"><b>연습 모드</b>색을 미리 보여줘요</label></fieldset>
   <button class="go" id="play" disabled>불러오는 중</button>
@@ -302,7 +302,7 @@ const showMute=()=>{$('wave').setAttribute('d',mute?'M17 9.5l5 5M22 9.5l-5 5':'M
 
 /* ───────── 진행 상태 ───────── */
 const SECS=3,PER=4,GATES=SECS*PER,GAP=54,FIRST=52;
-const BOSS=[{n:'매연 거인',hp:1300,c:[1,1,1],s:1.05,gap:2,b:1},{n:'메테인 거인',hp:4000,c:[.75,1.25,.8],s:1.2,gap:1.9,b:2},{n:'탄소 대왕',hp:6800,c:[1.35,.7,.75],s:1.4,gap:1.7,b:3}];
+const BOSS=[{n:'매연 거인',hp:1300,c:[1,1,1],s:1.05,gap:2,b:1},{n:'메테인 거인',hp:4000,c:[.75,1.25,.8],s:1.2,gap:1.9,b:2},{n:'탄소 대왕',hp:6000,c:[1.35,.7,.75],s:1.4,gap:1.7,b:3}];
 const S={mode:'menu',easy:false,level:1,men:10,power:1,x:0,tx:0,D:0,plan:[],log:[],kills:0,ok:0,asked:0,boss:null,slow:0,fire:0,shake:0,t:0};
 let mob=[],bagA=[],bagB=[];
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -337,17 +337,17 @@ const meTag=tag('me');meTag.hidden=true;
 let toastT;
 function toast(no,h,p){const e=$('toast');e.children[0].textContent=h;e.children[1].textContent=p;e.className='on'+(no?' no':'');clearTimeout(toastT);toastT=setTimeout(()=>e.className='',5200)}
 function lose(n){n=Math.min(S.men,Math.ceil(n));S.men-=n;burst(S.x,.6,0,BLU,Math.min(20,n*2));if(S.men<=0&&S.mode=='play')finish(false)}
-const bonusMax=()=>8+S.log.length*2;
+const bonusMax=()=>14+S.log.length*2;
 const active=()=>S.mode=='play'?gates.find(G=>!G.done&&G.g.position.z>-GAP-1):null;
 const bonusNow=G=>Math.round(bonusMax()*cl((-G.g.position.z-9)/(GAP-14),0,1));
-function answer(i){const G=active();if(!G||S.lock)return;S.lock=i?1:-1;if(S.tx*S.lock<.9)S.tx=S.lock*2.6;S.bonus=bonusNow(G);$(i?'pR':'pL').className+=' on';$(i?'pL':'pR').className+=' off';beep(300,.35,'sawtooth',.05,900)}
+function answer(i){const G=active();if(!G||S.lock)return;S.lock=i?1:-1;G.fly=true;S.bonus=bonusNow(G);$(i?'pR':'pL').className+=' on';$(i?'pL':'pR').className+=' off';beep(300,.35,'sawtooth',.05,900)}
 let shown=null;
 function picker(){const G=active();$('pick').hidden=!G;if(!G){shown=null;return}
  if(G!==shown){shown=G;['pL','pR'].forEach((id,i)=>{const s=G.q.sides[i];$(id).textContent=flat(s.t);$(id).className=S.easy?(s.ok?'b':'r'):''})}
- const n=S.lock?S.bonus:bonusNow(G);$('rush').firstChild.style.transform=`scaleX(${n/bonusMax()})`;$('rush').lastChild.textContent=S.lock?`돌격! 보너스 ${n}명 확정`:n?`지금 답하면 보너스 +${n}`:'보너스 종료'}
+ const n=S.lock?S.bonus:bonusNow(G);$('rush').firstChild.style.transform=`scaleX(${n/bonusMax()})`;$('rush').lastChild.textContent=S.lock?`답 확정! 보너스 ${n}명`:n?`지금 답하면 보너스 +${n}`:'보너스 종료'}
 function pass(G){
- G.done=true;const i=S.x<0?0:1,pick=G.q.sides[i],good=G.q.sides.find(s=>s.ok),bad=G.q.sides.find(s=>!s.ok);
- const bo=S.lock?S.bonus:0,up=6+S.log.length+bo,dn=4+Math.round(S.men*.25+bo*.3);S.lock=0;
+ G.done=true;const i=S.lock?(S.lock>0?1:0):S.x<0?0:1,pick=G.q.sides[i],good=G.q.sides.find(s=>s.ok),bad=G.q.sides.find(s=>!s.ok);
+ const bo=S.lock?S.bonus:0,up=4+S.log.length+bo,dn=Math.min(4+Math.round(S.men*.25+bo*.3),Math.ceil(S.men*.6));S.lock=0;
  G.q.sides.forEach((s,j)=>swap(G.mats[j],panelTex(s.ok?'ok':'no',s.t,s.ok?'+'+up:'\u2212'+dn)));
  S.asked++;S.log.push({good,bad,ok:pick.ok});$('dots').children[S.log.length-1].className=pick.ok?'ok':'no';if(!calm)S.slow=1.1;
  toast(!pick.ok,flat(pick.t)+(pick.ok?': 맞는 원인이에요':': 원인이 아니에요'),pick.w);
@@ -384,11 +384,11 @@ function step(dt){
  S.t+=dt;if(S.mode=='play')S.time+=dt;
  if(S.slow>0){S.slow-=dt;dt*=.4}
  S.shake=Math.max(0,S.shake-dt);
- const play=S.mode=='play',v=play&&!(S.boss&&S.boss.z>-34)?S.speed*(S.lock?2.1:1):0;
+ const play=S.mode=='play',v=play&&!(S.boss&&S.boss.z>-34)?S.speed:0;
  if(play){
   if((S.sc=(S.sc||0)+1)%15==0)hud();
   const k=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);if(k)S.tx=S.x+k*1.6;
-  S.tx=S.lock?S.lock*cl(S.tx*S.lock,.9,W-1.1):cl(S.tx,-W+1.1,W-1.1);S.x+=(S.tx-S.x)*(1-Math.exp(-dt*11));
+  S.tx=cl(S.tx,-W+1.1,W-1.1);S.x+=(S.tx-S.x)*(1-Math.exp(-dt*11));
   S.D+=v*dt;while(S.plan.length&&S.plan[0].d-S.D<78){const p=S.plan.shift();p.f(-(p.d-S.D))}
   S.fire-=dt;
   if(S.fire<=0){S.fire=.09;const n=Math.min(6,Math.ceil(S.men/4)),d=S.men*S.power*1.6*.09/n;
@@ -396,7 +396,7 @@ function step(dt){
    if((S.tick=(S.tick||0)+1)%2)beep(900+R()*200,.04,'square',.012,300)}
  }
  chunks.forEach(c=>{c.position.z+=v*dt;if(c.position.z>L)c.position.z-=L*3});seaT.offset.y+=v*dt/20+dt*.004;
- for(const G of gates){G.g.position.z+=v*dt;if(play&&!G.done&&G.g.position.z>-.4)pass(G)}
+ for(const G of gates){G.g.position.z+=(v+(G.fly?62:0))*dt;if(G.fly&&!G.done)G.g.position.x+=(S.x-S.lock*GW/2-G.g.position.x)*Math.min(1,dt*9);if(play&&!G.done&&G.g.position.z>-.4)pass(G)}
  gates=gates.filter(G=>G.g.position.z<32||(drop(G),false));
  const rad=Math.min(2.6,.33*Math.sqrt(Math.min(S.men,MAXMEN))+.25);
  for(const p of piles){const g=p.g.position;g.z+=v*dt;p.w.rotation.y=S.t*1.6;p.w.position.y=2.9+Math.sin(S.t*3)*.12;p.hit=Math.max(0,p.hit-dt*6);p.g.scale.setScalar(1+p.hit*.06);
@@ -404,11 +404,11 @@ function step(dt){
   else if(play&&g.z>-1&&g.z<1.2&&Math.abs(g.x-S.x)<.9+rad*.7){burst(g.x,1,g.z,INK,26,7);S.shake=.4;const n=3+S.men*.2;pop('\u2212'+Math.min(S.men,Math.ceil(n)),true);beep(140,.3,'sawtooth',.08,50);lose(n);p.dead=1}}
  piles=piles.filter(p=>!(p.dead||p.g.position.z>30)||(drop(p),false));
  for(const q of traps){q.g.position.z+=v*dt;q.t.at(q,S.t);const z=q.g.position.z;
-  if(play&&z>-3.5&&z<3.5&&(q.tick-=dt)<0){const n=touching(q,S.x,z);if(n){q.tick=.1;const h=Math.ceil(n*Math.max(1,S.men/MAXMEN)*.35);if(!q.lost)beep(180,.25,'sawtooth',.08,60);q.lost+=h;S.shake=Math.max(S.shake,.15);lose(h)}}
+  if(play&&z>-3.5&&z<3.5&&(q.tick-=dt)<0){const n=touching(q,S.x,z);if(n){q.tick=.1;const h=Math.ceil(n*Math.max(1,S.men/MAXMEN)*.22);if(!q.lost)beep(180,.25,'sawtooth',.08,60);q.lost+=h;S.shake=Math.max(S.shake,.15);lose(h)}}
   if(q.lost&&z>3.5&&!q.told){q.told=1;pop('\u2212'+q.lost,true)}}
  traps=traps.filter(q=>q.g.position.z<30||(scene.remove(q.g),false));
  if(play)for(const m of mob){m.z+=(v+2.5)*dt;if(m.z>-16&&m.z<1)m.x+=cl(S.x-m.x,-1,1)*1.5*dt;
-  if(m.z>-rad&&m.z<rad+.4&&Math.abs(m.x-S.x)<rad&&S.mode=='play'){m.hp=0;if(!S.lock||(S.half=!S.half))lose(1);burst(m.x,.6,m.z,RED,5)}}
+  if(m.z>-rad&&m.z<rad+.4&&Math.abs(m.x-S.x)<rad&&S.mode=='play'){m.hp=0;lose(1);burst(m.x,.6,m.z,RED,5)}}
  const B=S.boss;
  if(play&&!S.lock&&(B?B.z>-34:S.log.length>1)&&(S.bombT-=dt)<0){S.bombT=B?B.t.gap:6-S.sec;addBomb(S.x,1.15);if(B&&B.t.b>1)addBomb(S.x+(S.x>0?-3.4:3.4),1.85);if(B&&B.t.b>2)addBomb((R()-.5)*8,2.3)}
  for(const b of bombs){b.t-=dt;const q=1-b.t/b.T;b.d.scale.setScalar(Math.max(.05,q));b.b.position.y=.6+13*(1-q*q);if(b.t<=0){b.dead=1;burst(b.x,.4,-.2,GRY,24,7);beep(110,.35,'sawtooth',.09,40);if(play&&S.mode=='play'&&Math.abs(b.x-S.x)<BR+rad*.35){const n=Math.min(S.men,Math.ceil(3+S.men*.22));pop('\u2212'+n,true);S.shake=.4;lose(n)}}}
