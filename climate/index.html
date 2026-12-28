@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #ask{justify-self:center;background:#fff;border-radius:10px;padding:7px 16px;font:400 21px/1.25 "Black Han Sans","Gothic A1",sans-serif;box-shadow:0 3px 0 #10263a55}
 #toast{position:fixed;left:50%;top:92px;width:min(calc(100% - 32px),500px);transform:translate(-50%,-24px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,1.35,.4,1),opacity .2s,visibility .2s;color:#fff;border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.4;pointer-events:none;background:var(--blue)}
 #toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-#boss{order:1}#ask{order:2}#hud:has(#boss:not([hidden]))~#toast{top:124px}body:has(#toast.on) #ask{visibility:hidden}
+#boss{order:1}#ask{order:2}#hud:has(#boss:not([hidden]))~#toast{top:124px}#hud:has(#boss:not([hidden])) #ask{display:none}body:has(#toast.on) #ask{visibility:hidden}
 #toast.no{background:var(--red)}
 #toast strong{display:block;font-weight:800;font-size:17px}
 .tag{position:fixed;left:0;top:0;color:#fff;font-size:30px;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #10263a,0 2px 0 #10263a,2px 0 0 #10263a,-2px 0 0 #10263a,0 -2px 0 #10263a}
@@ -211,13 +211,13 @@ const L=64,W=5.6,chunks=[];
  for(const s of[-1,1]){p.push([box(.9,.55,L),'#a9afb4',s*(W+.45),-.1,0],[box(.22,1.5,L),deep,s*(W+1),-.9,0],[box(.12,.12,L),red,s*(W+.8),.95,0],[box(.08,.08,L),red,s*(W+.8),.55,0]);
   for(let z=-30;z<32;z+=4)p.push([box(.1,1,.1),red,s*(W+.8),.45,z]);
   const X=s*(W+1.25);
-  p.push([box(1.3,34,1.8),red,X,5,-L/2],[box(1.7,1,2.2),deep,X,8,-L/2],[box(1.7,3,2.4),deep,X,-7.6,-L/2]);
-  const y=z=>2.2+17*Math.pow(Math.abs(z)/(L/2),2);
+  p.push([box(1.3,48,1.8),red,X,12,-L/2],[box(1.7,1,2.2),deep,X,8,-L/2],[box(1.7,3,2.4),deep,X,-7.6,-L/2]);
+  const y=z=>2.2+24*Math.pow(Math.abs(z)/(L/2),2);
   const pts=[];for(let z=-L/2;z<=L/2;z+=4)pts.push(new T.Vector3(X,y(z),z));
   p.push([new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.17,6),red]);
   for(let z=-28;z<=28;z+=4)p.push([cyl(.045,.045,y(z),5),deep,X,y(z)/2,z]);
  }
- p.push([box(15,1.6,1.3),red,0,16,-L/2],[box(15,1.2,1.3),red,0,21,-L/2],[box(15,2,1.4),deep,0,-1.6,-L/2]);
+ p.push([box(15,1.6,1.3),red,0,28,-L/2],[box(15,1.2,1.3),red,0,34,-L/2],[box(15,2,1.4),deep,0,-1.6,-L/2]);
  for(let z=-28;z<32;z+=8)p.push([box(.18,.02,3.4),'#eef1f2',0,-.005,z]);
  for(const s of[-1,1])p.push([box(.12,.02,L),'#f2c23a',s*(W-.35),-.005,0]);
  const bridge=merge(p);
@@ -266,7 +266,7 @@ const bossG=merge([
  [box(.62,.14,.2),'#231f27',-.38,4.2,.9,0,0,-.35],[box(.62,.14,.2),'#231f27',.38,4.2,.9,0,0,.35],
  [cyl(.42,.36,1.9,10),'#5a5560',-1.55,2.6,.3,-.5,0,-.3],[cyl(.42,.36,1.9,10),'#5a5560',1.55,2.6,.3,-.5,0,.3],[ball(.52),'#e23434',-1.8,1.75,.8],[ball(.52),'#e23434',1.8,1.75,.8],
  [cyl(.5,.6,1.4,12),'#33303a',-.62,.7,0],[cyl(.5,.6,1.4,12),'#33303a',.62,.7,0],
- [cyl(.34,.42,3,12),'#d9d3cc',-.75,4.3,-1.1],[cyl(.36,.36,.5,12),'#e23434',-.75,5.7,-1.1],[cyl(.34,.42,2.5,12),'#d9d3cc',.75,4.1,-1.1],[cyl(.36,.36,.5,12),'#e23434',.75,5.2,-1.1]]);
+ [cyl(.34,.42,2.4,12),'#d9d3cc',-.85,3.9,-1.1],[cyl(.36,.36,.4,12),'#e23434',-.85,5.1,-1.1],[cyl(.34,.42,2,12),'#d9d3cc',.85,3.7,-1.1],[cyl(.36,.36,.4,12),'#e23434',.85,4.7,-1.1]]);
 const boss=new T.Mesh(bossG,new T.MeshLambertMaterial({vertexColors:true,emissive:new T.Color(0,0,0)}));boss.castShadow=true;boss.visible=false;scene.add(boss);
 
 /* ───────── 매연 폭탄: 바닥의 빨간 원이 차오르면 터진다 ───────── */
@@ -305,8 +305,8 @@ const showMute=()=>{$('wave').setAttribute('d',mute?'M17 9.5l5 5M22 9.5l-5 5':'M
 
 /* ───────── 진행 상태 ───────── */
 const SECS=3,PER=4,GATES=SECS*PER,GAP=54,FIRST=52;
-const BOSS=[{n:'매연 거인',hp:1300,c:[1,1,1],s:1.05,gap:2.4,b:1},{n:'메테인 거인',hp:6500,c:[.75,1.25,.8],s:1.2,gap:2.3,b:2},{n:'탄소 대왕',hp:17000,c:[1.35,.7,.75],s:1.4,gap:2.2,b:3}];
-const S={mode:'menu',easy:false,level:1,men:10,power:1,x:0,tx:0,D:0,plan:[],log:[],kills:0,ok:0,asked:0,boss:null,slow:0,fire:0,shake:0,t:0};
+const BOSS=[{n:'매연 거인',hp:1300,c:[1,1,1],s:.78,gap:2.4,b:1},{n:'메테인 거인',hp:6500,c:[.75,1.25,.8],s:.87,gap:2.3,b:2},{n:'탄소 대왕',hp:17000,c:[1.35,.7,.75],s:.96,gap:2.2,b:3}];
+const S={mode:'menu',easy:false,level:1,men:10,power:1,x:0,tx:0,D:0,plan:[],log:[],kills:0,ok:0,asked:0,boss:null,slow:0,fire:0,shake:0,t:0,tilt:0};
 let mob=[],bagA=[],bagB=[];
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function ask(){if(!bagA.length)bagA=shuffle(CAUSE);if(!bagB.length)bagB=shuffle(NOT);const a=bagA.pop(),b=bagB.pop(),s=[{t:a[0],w:a[1],ok:true},{t:b[0],w:b[1],ok:false}];if(R()<.5)s.reverse();return{sides:s}}
@@ -320,7 +320,7 @@ function stage(n){
  lay(24,0,R()<.5?-1:1);
  for(let j=0;j<SECS;j++){
   for(let e=0;e<PER;e++,d+=GAP){const i=j*PER+e,s=R()<.5?-1:1,k=r*(1+i*.22);
-   S.plan.push({d,f:z=>addGate(z,ask())},{d:d+36,f:z=>horde(z,-s*2.1,7+i*3,(1+i*.25)*r)},{d:d+(e<PER-1?38:27),f:z=>addPile(z,(e<PER-1?s:a)*3.3,Math.round(16*k*(1+i*.25)))});
+   S.plan.push({d,f:z=>addGate(z,ask())},{d:d+36,f:z=>horde(z,-s*2.1,7+i*3+(j>1?4:0),(1+i*.25)*r*(j>1?1.2:1))},{d:d+(e<PER-1?38:27),f:z=>addPile(z,(e<PER-1?s:a)*3.3,Math.round(16*k*(1+i*.25)))});
    const a=R()<.5?-1:1;lay(d+11,j,a,1);if(j||e%2)lay(d+19,j,a);if(e<PER-1){lay(d+34,j,s);if(j>1)lay(d+43,j,s,1)}
    if(i>4)S.plan.push({d:d+46,f:z=>horde(z,s*2.4,4+i,(1+i*.3)*r)})}
   S.plan.push({d:d+16,f:z=>{const t=BOSS[j];S.boss={z,x:0,t,hp:t.hp*r,max:t.hp*r,next:2.5,hit:0};S.bombT=1.5;boss.visible=true;boss.material.color.setRGB(...t.c);$('boss').hidden=false;$('boss').lastChild.textContent=t.n;$('ask').textContent=t.n+'을 물리치세요!';beep(90,.8,'sawtooth',.09,45)}});
@@ -362,7 +362,7 @@ function bossDown(){
  mob.forEach(m=>burst(m.x,.6,m.z,INK,3));mob=[];
  if(S.sec==SECS-1)return finish(true);
  tune([523,659,784,1047],'triangle');burst(S.boss.x,3,S.boss.z,GRY,60,10);burst(S.boss.x,3,S.boss.z,GLD,40,10);
- boss.visible=false;S.boss=null;$('boss').hidden=true;S.sec++;S.speed=7.4+S.sec*.6;S.power+=.3;hud();$('ask').textContent='기후변화의 원인은 어느 쪽?';
+ boss.visible=false;S.boss=null;$('boss').hidden=true;S.sec++;S.speed=[7.4,8,9][S.sec];S.power+=.3;hud();$('ask').textContent='기후변화의 원인은 어느 쪽?';
  toast(false,S.sec+1+'구간 시작','적이 더 강해집니다. 보스를 이긴 보상으로 화력이 올랐어요.');
 }
 function finish(win){
@@ -387,7 +387,7 @@ const keys={};
 function step(dt){
  S.t+=dt;if(S.mode=='play')S.time+=dt;
  if(S.slow>0){S.slow-=dt;dt*=.4}
- S.shake=Math.max(0,S.shake-dt);
+ S.shake=Math.max(0,S.shake-dt);S.tilt+=((S.boss&&S.boss.z>-42?1:0)-S.tilt)*(1-Math.exp(-dt*3));
  const play=S.mode=='play',v=play&&!(S.boss&&S.boss.z>-34)?S.speed:0;
  if(play){
   if((S.sc=(S.sc||0)+1)%15==0)hud();
@@ -418,20 +418,20 @@ function step(dt){
  if(play&&!busy&&(B?B.z>-34:S.log.length>1)&&(S.bombT-=dt)<0&&!bombs.length){S.bombT=B?B.t.gap:6-S.sec;volley(B?B.t.b:1)}
  for(const b of bombs){b.t-=dt;const q=1-b.t/b.T;b.d.scale.setScalar(Math.max(.05,q));b.b.position.y=.6+13*(1-q*q);if(b.t<=0){b.dead=1;burst(b.x,.4,-.2,GRY,24,7);beep(110,.35,'sawtooth',.09,40);if(play&&S.mode=='play'&&bombHits(b,S.x)){const n=Math.min(S.men,Math.ceil(bombHits(b,S.x)*Math.max(1,S.men/MAXMEN)*.5));pop('\u2212'+n,true);S.shake=.4;lose(n)}}}
  bombs=bombs.filter(b=>!b.dead||(scene.remove(b.g),false));
- if(B&&play){B.z+=(v+(B.z>-34?.72:0))*dt;B.x+=cl(S.x-B.x,-1,1)*1.1*dt;B.hit=Math.max(0,B.hit-dt*5);
+ if(B&&play){B.z+=(v+(B.z>-20?.43:B.z>-34?5:0))*dt;B.x+=cl(S.x-B.x,-1,1)*1.1*dt;B.hit=Math.max(0,B.hit-dt*5);
   if(B.z>-34&&(B.next-=dt)<0){B.next=2.8;horde(B.z+2.5,B.x+(R()<.5?-2.4:2.4),6+S.sec*4,(2+S.sec*2)*S.k)}
   if(B.z>-2.6){B.z=-2.6;B.bite=(B.bite||0)-dt;if(B.bite<0){B.bite=.3;S.shake=.25;lose(4+S.men*.12)}}
-  if(R()<dt*14)bits.push({x:B.x+(R()<.5?-.9:.9),y:7.2,z:B.z-1.3,vx:(R()-.5),vy:5.5,vz:-1,t:.8,c:GRY,r:0})}
+  if(R()<dt*14)bits.push({x:B.x+(R()<.5?-.9:.9),y:5.3*B.t.s,z:B.z-1.1*B.t.s,vx:(R()-.5),vy:5.5,vz:-1,t:.8,c:GRY,r:0})}
  for(const s of shots){const z0=s.z;s.z-=44*dt;
   for(const m of mob)if(m.hp>0&&m.z<z0+.3&&m.z>s.z-.3&&Math.abs(m.x-s.x)<.36){const h=Math.min(m.hp,s.d);m.hp-=h;s.d-=h;if(m.hp<=.001){m.hp=0;S.kills++;burst(m.x,.6,m.z,INK,4)}if(s.d<=.001)break}
   if(s.d>.001)for(const p of piles){const g=p.g.position;if(p.hp>0&&g.z<z0+.8&&g.z>s.z-.8&&Math.abs(g.x-s.x)<1.15){p.hp-=s.d;s.d=0;p.hit=1;break}}
-  if(s.d>.001&&B&&B.z<z0+1&&B.z>s.z-1&&Math.abs(B.x-s.x)<1.9){B.hp-=s.d;s.d=0;B.hit=1;if(B.hp<=0&&S.mode=='play'){bossDown();break}}}
+  if(s.d>.001&&B&&B.z<z0+1&&B.z>s.z-1&&Math.abs(B.x-s.x)<1.75){B.hp-=s.d;s.d=0;B.hit=1;if(B.hp<=0&&S.mode=='play'){bossDown();break}}}
  shots=shots.filter(s=>s.d>.001&&s.z>-46);mob=mob.filter(m=>m.hp>0&&m.z<14);
  for(const b of bits){b.t-=dt;b.vy-=12*dt;b.x+=b.vx*dt;b.y=Math.max(.1,b.y+b.vy*dt);b.z+=(b.vz+v)*dt;b.r+=dt*7}bits=bits.filter(b=>b.t>0);
 }
 
 /* ───────── 그리기 ───────── */
-const O=new T.Object3D();let base=new T.Vector3(),look=new T.Vector3();
+let aim=()=>{};const O=new T.Object3D();let base=new T.Vector3(),look=new T.Vector3();
 function draw(){
  picker();for(const q of traps)if(q.m)q.t.pose(q,q.m,S.t);
  const run=S.mode=='play'?S.t*11:S.t*3,n=Math.min(S.men,MAXMEN);
@@ -440,7 +440,7 @@ function draw(){
  shotM.count=shots.length;O.rotation.set(0,0,0);O.scale.setScalar(1);shots.forEach((s,i)=>{O.position.set(s.x,.62,s.z);O.updateMatrix();shotM.setMatrixAt(i,O.matrix)});shotM.instanceMatrix.needsUpdate=true;
  bitM.count=Math.min(320,bits.length);bits.slice(0,320).forEach((b,i)=>{O.position.set(b.x,b.y,b.z);O.rotation.set(b.r,b.r*.7,0);O.scale.setScalar(Math.min(1,b.t*2.2)*(b.c===GRY?1.8:1));O.updateMatrix();bitM.setMatrixAt(i,O.matrix);bitM.setColorAt(i,b.c)});bitM.instanceMatrix.needsUpdate=bitM.instanceColor.needsUpdate=true;
  const B=S.boss;if(B){boss.position.set(B.x,Math.abs(Math.sin(S.t*4))*.2,B.z);boss.rotation.z=Math.sin(S.t*4)*.06;boss.scale.setScalar(B.t.s+B.hit*.03);boss.material.emissive.setRGB(B.hit*.25,B.hit*.05,B.hit*.05);$('boss').firstChild.style.transform=`scaleX(${Math.max(0,B.hp/B.max)})`}
- cam.position.copy(base);if(S.shake>0&&!calm)cam.position.x+=Math.sin(S.t*70)*S.shake*.5;cam.lookAt(look);cam.updateMatrixWorld();
+ cam.position.copy(base);if(S.shake>0&&!calm)cam.position.x+=Math.sin(S.t*70)*S.shake*.5;aim();cam.lookAt(look);cam.updateMatrixWorld();
  if(!meTag.hidden){meTag.textContent=S.men;place(meTag,S.x,2.1,-.4)}
  for(const p of piles){p.tag.textContent=Math.max(1,Math.ceil(p.hp));place(p.tag,p.g.position.x,1.15,p.g.position.z+1.2);p.tag.style.opacity=p.g.position.z<-58?0:1}
  renderer.render(scene,cam);
@@ -448,7 +448,7 @@ function draw(){
 function size(){const w=innerWidth,h=innerHeight,a=w/h;renderer.setSize(w,h,false);cam.aspect=a;
  // 병사가 화면 위에서 약 68% 높이에 오고, 60칸 앞 게이트까지 보이는 각도
  const d=Math.max(16,5.9/(Math.tan(25*Math.PI/180)*a)),down=34*Math.PI/180,me=43.5*Math.PI/180;
- base.set(0,d*Math.sin(me),d*Math.cos(me));look.set(0,base.y-Math.sin(down)*20,base.z-Math.cos(down)*20);scene.fog.near=d+34;scene.fog.far=d+105;cam.updateProjectionMatrix()}
+ base.set(0,d*Math.sin(me),d*Math.cos(me));aim=()=>{const q=down-7*Math.PI/180*S.tilt;look.set(0,base.y-Math.sin(q)*20,base.z-Math.cos(q)*20)};scene.fog.near=d+34;scene.fog.far=d+105;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 
 /* ───────── 조작 ───────── */
