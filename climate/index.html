@@ -292,6 +292,9 @@ const TRAP={
 let traps=[];
 function addTrap(z,k,x,w){const t=TRAP[k],g=new T.Group(),f=new T.Mesh(t.fix,paint);f.receiveShadow=true;f.castShadow=k!='hole';g.add(f);let m=null;if(t.mov){m=new T.Mesh(t.mov,paint);m.castShadow=true;g.add(m)}
  g.position.set(x,0,z);scene.add(g);traps.push({g,m,t,k,x,c:x,w,o:R()*6,tick:0,lost:0})}
+// 한 번에 던지는 폭탄은 모두 병사들이 있는 쪽 절반에만 떨어진다. 반대쪽 끝은 60명 대형도 안전하다
+function volley(n){const side=Math.abs(S.x)<.3?(R()<.5?-1:1):Math.sign(S.x),a=cl(Math.abs(S.x),.5,4.3);addBomb(side*a,1.6);if(n>1)addBomb(side*(a>2.4?a-2:a+2),1.85);if(n>2)addBomb(side*(.5+R()*3.8),2.1)}
+function bombHits(b,sx){let n=0;const c=Math.min(S.men,MAXMEN);for(let i=0;i<c;i++){const p=spots[i];if((cl(sx+p.x,-W+.3,W-.3)-b.x)**2+(p.z+.2)**2<BR*BR)n++}return n}
 function touching(q,sx,dz=0){let n=0;const c=Math.min(S.men,MAXMEN);for(let i=0;i<c;i++)if(q.t.hit(q,cl(sx+spots[i].x,-W+.3,W-.3),spots[i].z-dz))n++;return n}
 
 /* ───────── 소리 ───────── */
@@ -302,7 +305,7 @@ const showMute=()=>{$('wave').setAttribute('d',mute?'M17 9.5l5 5M22 9.5l-5 5':'M
 
 /* ───────── 진행 상태 ───────── */
 const SECS=3,PER=4,GATES=SECS*PER,GAP=54,FIRST=52;
-const BOSS=[{n:'매연 거인',hp:1300,c:[1,1,1],s:1.05,gap:2,b:1},{n:'메테인 거인',hp:5500,c:[.75,1.25,.8],s:1.2,gap:1.9,b:2},{n:'탄소 대왕',hp:10500,c:[1.35,.7,.75],s:1.4,gap:1.7,b:3}];
+const BOSS=[{n:'매연 거인',hp:1300,c:[1,1,1],s:1.05,gap:2.4,b:1},{n:'메테인 거인',hp:6500,c:[.75,1.25,.8],s:1.2,gap:2.3,b:2},{n:'탄소 대왕',hp:17000,c:[1.35,.7,.75],s:1.4,gap:2.2,b:3}];
 const S={mode:'menu',easy:false,level:1,men:10,power:1,x:0,tx:0,D:0,plan:[],log:[],kills:0,ok:0,asked:0,boss:null,slow:0,fire:0,shake:0,t:0};
 let mob=[],bagA=[],bagB=[];
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -317,7 +320,7 @@ function stage(n){
  lay(24,0,R()<.5?-1:1);
  for(let j=0;j<SECS;j++){
   for(let e=0;e<PER;e++,d+=GAP){const i=j*PER+e,s=R()<.5?-1:1,k=r*(1+i*.22);
-   S.plan.push({d,f:z=>addGate(z,ask())},{d:d+36,f:z=>horde(z,-s*2.1,7+i*3,(1+i*.25)*r)},{d:d+38,f:z=>addPile(z,s*3.3,Math.round(16*k*(1+i*.25)))});
+   S.plan.push({d,f:z=>addGate(z,ask())},{d:d+36,f:z=>horde(z,-s*2.1,7+i*3,(1+i*.25)*r)},{d:d+(e<PER-1?38:27),f:z=>addPile(z,(e<PER-1?s:a)*3.3,Math.round(16*k*(1+i*.25)))});
    const a=R()<.5?-1:1;lay(d+11,j,a,1);if(j||e%2)lay(d+19,j,a);if(e<PER-1){lay(d+34,j,s);if(j>1)lay(d+43,j,s,1)}
    if(i>4)S.plan.push({d:d+46,f:z=>horde(z,s*2.4,4+i,(1+i*.3)*r)})}
   S.plan.push({d:d+16,f:z=>{const t=BOSS[j];S.boss={z,x:0,t,hp:t.hp*r,max:t.hp*r,next:2.5,hit:0};S.bombT=1.5;boss.visible=true;boss.material.color.setRGB(...t.c);$('boss').hidden=false;$('boss').lastChild.textContent=t.n;$('ask').textContent=t.n+'을 물리치세요!';beep(90,.8,'sawtooth',.09,45)}});
@@ -411,8 +414,9 @@ function step(dt){
  if(play)for(const m of mob){m.z+=(v+2.5)*dt;if(m.z>-16&&m.z<1)m.x+=cl(S.x-m.x,-1,1)*1.5*dt;
   if(m.z>-rad&&m.z<rad+.4&&Math.abs(m.x-S.x)<rad&&S.mode=='play'){m.hp=0;lose(1);burst(m.x,.6,m.z,RED,5)}}
  const B=S.boss;
- if(play&&!S.lock&&(B?B.z>-34:S.log.length>1)&&(S.bombT-=dt)<0){S.bombT=B?B.t.gap:6-S.sec;addBomb(S.x,1.15);if(B&&B.t.b>1)addBomb(S.x+(S.x>0?-3.4:3.4),1.85);if(B&&B.t.b>2)addBomb((R()-.5)*8,2.3)}
- for(const b of bombs){b.t-=dt;const q=1-b.t/b.T;b.d.scale.setScalar(Math.max(.05,q));b.b.position.y=.6+13*(1-q*q);if(b.t<=0){b.dead=1;burst(b.x,.4,-.2,GRY,24,7);beep(110,.35,'sawtooth',.09,40);if(play&&S.mode=='play'&&Math.abs(b.x-S.x)<BR+rad*.35){const n=Math.min(S.men,Math.ceil(3+S.men*.22));pop('\u2212'+n,true);S.shake=.4;lose(n)}}}
+ const busy=!B&&[...traps,...piles].some(q=>q.g.position.z>-20&&q.g.position.z<4);
+ if(play&&!busy&&(B?B.z>-34:S.log.length>1)&&(S.bombT-=dt)<0&&!bombs.length){S.bombT=B?B.t.gap:6-S.sec;volley(B?B.t.b:1)}
+ for(const b of bombs){b.t-=dt;const q=1-b.t/b.T;b.d.scale.setScalar(Math.max(.05,q));b.b.position.y=.6+13*(1-q*q);if(b.t<=0){b.dead=1;burst(b.x,.4,-.2,GRY,24,7);beep(110,.35,'sawtooth',.09,40);if(play&&S.mode=='play'&&bombHits(b,S.x)){const n=Math.min(S.men,Math.ceil(bombHits(b,S.x)*Math.max(1,S.men/MAXMEN)*.5));pop('\u2212'+n,true);S.shake=.4;lose(n)}}}
  bombs=bombs.filter(b=>!b.dead||(scene.remove(b.g),false));
  if(B&&play){B.z+=(v+(B.z>-34?.72:0))*dt;B.x+=cl(S.x-B.x,-1,1)*1.1*dt;B.hit=Math.max(0,B.hit-dt*5);
   if(B.z>-34&&(B.next-=dt)<0){B.next=2.8;horde(B.z+2.5,B.x+(R()<.5?-2.4:2.4),6+S.sec*4,(2+S.sec*2)*S.k)}
@@ -465,7 +469,7 @@ $('mute').onclick=()=>{mute=!mute;saved.mute=mute;store.set(saved);showMute()};s
 
 let last=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!game.hold){if(S.mode!='pause')step(dt);draw()}requestAnimationFrame(frame)}
-const game=window.game={answer,active,touching,get traps(){return traps},get bombs(){return bombs},S,step,draw,stage,get gates(){return gates},get piles(){return piles},get mob(){return mob}};
+const game=window.game={answer,active,touching,bombHits,get traps(){return traps},get bombs(){return bombs},S,step,draw,stage,get gates(){return gates},get piles(){return piles},get mob(){return mob}};
 const words=[...CAUSE,...NOT].map(q=>q[0]).join('')+'+\u22120123456789';
 Promise.race([document.fonts.load('40px "Black Han Sans"',words),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}).then(()=>{menu();$('play').disabled=false;$('play').textContent='출발';requestAnimationFrame(frame)});
 }
