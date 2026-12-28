@@ -280,18 +280,22 @@ const factoryG=merge([
   [cyl(.38,.42,1,10),'#5b636b',k*.8,.7,0],[box(.95,.36,1.25),'#ffc52e',k*.8,.18,.15]]),
  [box(1.7,.55,.12),'#2b2f36',0,1.88,.96],...[-.6,-.2,.2,.6].map(x=>[box(.26,.22,.14),'#fff',x,2.03,.98]),
  ...[-1,0,1].flatMap(k=>{const h=k?1.5:2.1;return[[cyl(.34,.42,h,14),'#eee7de',k*1.02,3.9+h/2,-.3],[cyl(.375,.39,.3,14),'#e23434',k*1.02,3.9+h*.55,-.3],[cyl(.42,.4,.22,14),'#e23434',k*1.02,3.9+h,-.3]]})]);
-// 2구간: 메테인을 내뿜는 젖소
-const bullG=merge([
- [ball(1.35,20,14),'#f7f3ec',0,2.35,0,0,0,0,1.08,1.05,.9],[ball(.85,16,10),'#f3b3a6',0,1.95,.55,0,0,0,1,.95,.85],
- [ball(.62),'#2d2a2e',-.95,2.95,.5,0,0,0,.8,1,.7],[ball(.55),'#2d2a2e',1.12,2.1,.35,0,0,0,.7,1,.9],[ball(.5),'#2d2a2e',.75,3.15,.25,0,0,0,1,.7,1],
- [ball(.92,18,12),'#f7f3ec',0,4.05,.35,0,0,0,1,.95,.9],[ball(.5),'#2d2a2e',.48,4.4,.62,0,0,0,.85,.9,.7],
- [ball(.66,16,10),'#f0958a',0,3.68,1.02,0,0,0,1.15,.72,.75],[ball(.1),'#7a3038',-.26,3.76,1.5],[ball(.1),'#7a3038',.26,3.76,1.5],[box(.7,.08,.1),'#7a3038',0,3.46,1.44],
- ...[-1,1].flatMap(k=>[[ball(.24),'#ffffff',k*.4,4.3,1.02],[ball(.13),'#c81f2a',k*.37,4.27,1.2],[box(.62,.15,.16),'#2d2a2e',k*.42,4.55,1.12,0,0,k*.38],
-  [cone(.24,.75),'#e9d3a0',k*1.02,4.85,.2,0,0,-k*.95],[cone(.15,.55),'#8a6a3c',k*1.4,5.2,.2,0,0,-k*.15],[ball(.3),'#f0958a',k*1.08,4.2,.2,0,0,k*.4,1.35,.6,.5],
-  [cyl(.32,.27,1.4,10),'#f7f3ec',k*1.5,2.45,.4,-.6,0,k*.5],[cyl(.32,.34,.42,10),'#3a3236',k*1.86,1.82,.88,-.6,0,k*.3],
-  [cyl(.42,.36,1,12),'#f7f3ec',k*.62,.85,0],[cyl(.38,.46,.4,12),'#3a3236',k*.62,.2,.08]]),
- [new T.TorusGeometry(.72,.1,8,20),'#c81f2a',0,3.2,.3,1.35],[ball(.3),'#ffc52e',0,2.95,1.12],[ball(.09),'#7a5200',0,2.76,1.3],
- [ball(.55),'#9bd14f',-.95,3.9,-1],[ball(.7),'#86bf3f',0,4.5,-1.1],[ball(.55),'#9bd14f',.95,3.8,-1]]);
+// 2구간: 쓰레기 더미가 뭉쳐 일어난 매립지 괴물
+const bag=(x,y,z,q,c)=>[[ball(q,14,10),c,x,y,z,0,0,0,1,.92,.95],[cone(q*.28,q*.5,7),c,x,y+q*1.02,z,Math.PI],[new T.TorusGeometry(q*.16,q*.06,6,10),'#ffd23c',x,y+q*.9,z,Math.PI/2]];
+const can=(x,y,z,c,a,b)=>[[cyl(.22,.22,.6,12),c,x,y,z,a,0,b],[cyl(.225,.225,.12,12),'#eef2f4',x,y,z,a,0,b],[cyl(.19,.19,.64,12),'#c4ced6',x,y,z,a,0,b]];
+const dumpG=merge([
+ [rock(1.55),'#7a6a45',0,2.1,0,.2,.5,0,1.1,1,.85],[rock(1.15),'#8b7a50',0,3.5,.05,.6,.2,.3,1.1,1,.9],
+ ...bag(-1.15,2.75,.35,.68,'#2f3a46'),...bag(1.2,2.55,.3,.72,'#3f7d5a'),...bag(.75,1.45,.75,.55,'#2f3a46'),...bag(-.35,4.45,-.35,.55,'#e9edf0'),
+ ...[-1,1].flatMap(k=>[[ball(k<0?.42:.33),'#fffbe8',k*.46,3.78,.92],[ball(.15),'#c81f2a',k*.43,3.74,k<0?1.31:1.22],[box(.8,.17,.18),'#3d3423',k*.48,4.14,1.08,0,0,k*.34]]),
+ [box(1.75,.72,.3),'#2a2118',0,2.98,1.02],...[-.6,-.2,.2,.6].map((x,n)=>[cone(.15,.36,5),'#f4ecd2',x,3.2,1.2,Math.PI]),...[-.4,0,.4].map(x=>[cone(.14,.32,5),'#f4ecd2',x,2.76,1.2]),
+ // 생선 뼈
+ [cyl(.05,.05,1.25,6),'#fff8e6',-.45,1.95,1.25,0,0,1.25],...[-.32,-.1,.12,.34].map(q=>[box(.07,.5,.07),'#fff8e6',-.45-q*.95,1.95+q*.32,1.27,0,0,-.32]),[cone(.24,.42,4),'#fff8e6',.28,1.7,1.25,0,0,-1.9],[cone(.2,.3,3),'#fff8e6',-1.1,2.17,1.25,0,0,-1.9],
+ // 종이 상자, 바나나 껍질, 깡통, 타이어
+ [box(.95,.75,.75),'#c99a5b',.75,4.6,-.25,.2,.5,-.25],[box(.2,.77,.77),'#e6c48d',.75,4.6,-.25,.2,.5,-.25],
+ ...[-.9,0,.9].map(a=>[cone(.13,.75,6),'#ffd93b',-.35+Math.sin(a)*.32,5-Math.abs(a)*.12,.1,.5,0,-a*1.5]),
+ ...can(1.45,3.35,.5,'#e23434',.5,.7),...can(-1.5,1.75,.7,'#2f8dff',1.1,-.4),...can(.15,1.05,1.15,'#ff8a1f',.3,1.3),
+ ...[-1,1].flatMap(k=>[[rock(.42),'#7a6a45',k*1.75,2.6,.2],...bag(k*2.05,1.7,.65,.52,k<0?'#3f7d5a':'#2f3a46'),
+  [new T.TorusGeometry(.42,.2,8,18),'#2b3036',k*.72,.62,.1,Math.PI/2],[new T.TorusGeometry(.46,.22,8,18),'#3b424a',k*.75,.24,.15,Math.PI/2],[cyl(.3,.3,.8,10),'#20252b',k*.73,.5,.12]])]);
 // 3구간: 불씨가 이글거리는 석탄 왕
 const kingG=merge([
  [rock(1.4),'#26282f',0,2.4,0,.3,.4,0,1.1,1.05,.9],[rock(.95),'#32353e',-.75,3.05,.1,.8,.2,.5],[rock(.95),'#1e2026',.75,3,.1,.2,.9,.1],[rock(.95),'#2c2f38',0,4,.25,.4,.3,.2],
@@ -340,15 +344,15 @@ const showMute=()=>{$('wave').setAttribute('d',mute?'M17 9.5l5 5M22 9.5l-5 5':'M
 
 /* ───────── 진행 상태 ───────── */
 const SECS=3,PER=4,GATES=SECS*PER,GAP=54,FIRST=52;
-const BOSS=[{n:'매연 공장',hp:1300,g:factoryG,v:[[-1.02,5.6],[0,6.2],[1.02,5.6]],p:'#59616b',s:.8,gap:2.4,b:1},{n:'메테인 젖소',hp:6500,g:bullG,v:[[0,4.9],[0,3.7]],p:'#93cc45',s:.94,gap:2.3,b:2},{n:'석탄 대왕',hp:17000,g:kingG,v:[[-1.4,3.8],[1.4,3.8],[0,5.7]],p:'#ff7a1f',s:1,gap:2.2,b:3}];
-const S={mode:'menu',easy:false,level:1,men:10,power:1,x:0,tx:0,D:0,plan:[],log:[],kills:0,ok:0,asked:0,boss:null,slow:0,fire:0,shake:0,t:0,tilt:0};
+const BOSS=[{n:'매연 공장',hp:1300,g:factoryG,v:[[-1.02,5.6],[0,6.2],[1.02,5.6]],p:'#59616b',s:.8,gap:2.4,b:1},{n:'매립지 괴물',hp:6500,g:dumpG,v:[[-.9,4.4],[.2,5],[1.2,3.6]],p:'#93cc45',s:.94,gap:2.3,b:2},{n:'석탄 대왕',hp:17000,g:kingG,v:[[-1.4,3.8],[1.4,3.8],[0,5.7]],p:'#ff7a1f',s:1,gap:2.2,b:3}];
+const S={mode:'menu',easy:false,level:1,men:10,power:1,x:0,tx:0,D:0,plan:[],log:[],kills:0,ok:0,asked:0,boss:null,fire:0,shake:0,t:0,tilt:0};
 let mob=[],bagA=[],bagB=[];
 const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function ask(){if(!bagA.length)bagA=shuffle(CAUSE);if(!bagB.length)bagB=shuffle(NOT);const a=bagA.pop(),b=bagB.pop(),s=[{t:a[0],w:a[1],ok:true},{t:b[0],w:b[1],ok:false}];if(R()<.5)s.reverse();return{sides:s}}
 function clear(){[...gates,...piles].forEach(drop);[...bombs,...traps].forEach(b=>scene.remove(b.g));bombs=[];traps=[];$('pick').hidden=true;gates=[];piles=[];mob=[];shots=[];bits=[];boss.visible=false;S.boss=null;$('boss').hidden=true;$('toast').className='';tags.querySelectorAll('.pop').forEach(e=>e.remove())}
 function stage(n){
  clear();bagA=[];bagB=[];const r=1+(n-1)*.35;
- Object.assign(S,{mode:'play',level:n,men:10,x:0,tx:0,D:0,log:[],plan:[],slow:0,sec:0,time:0,speed:7.4,k:r,lock:0,fast:0,bombT:4});
+ Object.assign(S,{mode:'play',level:n,men:10,x:0,tx:0,D:0,log:[],plan:[],sec:0,time:0,speed:7.4,k:r,lock:0,fast:0,bombT:4});
  let d=FIRST,last='';
  // 함정은 늘 한쪽에만 놓아 반대쪽을 비운다. 좌우가 바뀌는 곳은 15칸 이상 띄워 60명 대형도 옮겨 갈 수 있다
  const lay=(d,j,side,bar)=>{let k;do k=['spike','hole','saw','bar'][R()*(j&&bar?4:3)|0];while(k==last);last=k;const x=side*(k=='bar'?2.8:k=='saw'?2.4:2.5+R()*1.1);S.plan.push({d,f:z=>addTrap(z,k,x,1.1+j*.35)})};
@@ -388,7 +392,7 @@ function pass(G){
  G.done=true;const i=S.lock?(S.lock>0?1:0):S.x<0?0:1,pick=G.q.sides[i],good=G.q.sides.find(s=>s.ok),bad=G.q.sides.find(s=>!s.ok);
  const bo=S.lock?S.bonus:0,up=4+S.log.length+bo,dn=Math.min(4+Math.round(S.men*.25+bo*.3),Math.ceil(S.men*.6));S.lock=0;
  G.q.sides.forEach((s,j)=>swap(G.mats[j],panelTex(s.ok?'ok':'no',s.t,s.ok?'+'+up:'\u2212'+dn)));
- S.asked++;S.log.push({good,bad,ok:pick.ok});$('dots').children[S.log.length-1].className=pick.ok?'ok':'no';if(!calm)S.slow=1.1;
+ S.asked++;S.log.push({good,bad,ok:pick.ok});$('dots').children[S.log.length-1].className=pick.ok?'ok':'no';
  toast(!pick.ok,flat(pick.t)+(pick.ok?': 맞는 원인이에요':': 원인이 아니에요'),pick.w);
  if(pick.ok){S.ok++;S.fast+=bo;S.men=Math.min(999,S.men+up);pop('+'+up);burst(S.x,1,0,BLU,26,6);tune([523,659,784,1047],'triangle')}
  else{pop('\u2212'+dn,true);S.shake=.5;beep(220,.45,'sawtooth',.08,70);lose(dn)}
@@ -421,7 +425,6 @@ function menu(){
 const keys={};
 function step(dt){
  S.t+=dt;if(S.mode=='play')S.time+=dt;
- if(S.slow>0){S.slow-=dt;dt*=.4}
  S.shake=Math.max(0,S.shake-dt);S.tilt+=((S.boss&&S.boss.z>-42?1:0)-S.tilt)*(1-Math.exp(-dt*3));
  const play=S.mode=='play',v=play&&!(S.boss&&S.boss.z>-34)?S.speed:0;
  if(play){
