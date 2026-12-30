@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kyoohan.github.io</title>
-<meta name="description" content="kyoohan.github.io에 올린 프로젝트 목록. 교재, 게임, 불광천 홍수 지도, 암기 카드.">
+<meta name="description" content="kyoohan.github.io에 올린 프로젝트 목록. 불광천 홍수 지도, FULL STACK 교재, 기후 퀴즈 게임.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EFF2F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111517" media="(prefers-color-scheme: dark)">
@@ -61,7 +61,8 @@ li:last-child{border-bottom:1px solid var(--line)}
   .js .stage{display:grid;margin-top:28px;aspect-ratio:8/5;border-radius:14px;overflow:hidden;background:var(--frame);box-shadow:0 0 0 1px var(--line)}
   .js .stage img{grid-area:1/1;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .28s ease-out,transform .7s var(--spring)}
   .js .stage img.on{opacity:1;transform:none}
-  .js ul{margin:0;padding:clamp(40px,9vh,96px) 0;align-self:center}
+  .js main{align-self:center}
+  .js ul{margin:0;padding:clamp(40px,9vh,96px) 0}
   .js .row{display:block;padding:22px 0 24px}
   .js .shot{display:none}
   .js .path{font-size:clamp(2.25rem,3.7vw,3.25rem)}
@@ -84,6 +85,11 @@ li:last-child{border-bottom:1px solid var(--line)}
   <main>
     <!-- 새 프로젝트: li 하나를 복사해 주소, 이름, 설명, 색(--c), img/이름.webp(1200x750)만 바꾸면 된다 -->
     <ul>
+      <li><a class="row" href="/bulgwang/" style="--c:#3E7488">
+        <img class="shot" src="/img/bulgwang.webp" width="1200" height="750" alt="">
+        <span><span class="path"><span class="slash">/</span>bulgwang</span>
+        <span class="name">불광천 지금</span>
+        <span class="desc">불광천 둑이 몇 년에 한 번 오는 홍수부터 넘치는지, 지금 수위에서 얼마나 남았는지 지도로 보여 줍니다.</span></span></a></li>
       <li><a class="row" href="/fullstack/" style="--c:#7C5CD6">
         <img class="shot" src="/img/fullstack.webp" width="1200" height="750" alt="">
         <span><span class="path"><span class="slash">/</span>fullstack</span>
@@ -94,31 +100,6 @@ li:last-child{border-bottom:1px solid var(--line)}
         <span><span class="path"><span class="slash">/</span>climate</span>
         <span class="name">기후 원인 대작전</span>
         <span class="desc">기후변화의 원인을 빨리 골라 병사를 늘리고 보스 셋을 이기는 3D 퀴즈 게임입니다. 한 판에 3분쯤 걸립니다.</span></span></a></li>
-      <li><a class="row" href="/hana5b-league/" style="--c:#D99A1C">
-        <img class="shot" src="/img/hana5b-league.webp" width="1200" height="750" alt="" loading="lazy">
-        <span><span class="path"><span class="slash">/</span>hana5b-league</span>
-        <span class="name">하나고 5B 리그</span>
-        <span class="desc">AI나 친구와 겨루는 격투 게임입니다. 1:1, 2:2 팀전, 16명까지 하는 토너먼트가 있습니다.</span></span></a></li>
-      <li><a class="row" href="/bulgwang/" style="--c:#3E7488">
-        <img class="shot" src="/img/bulgwang.webp" width="1200" height="750" alt="" loading="lazy">
-        <span><span class="path"><span class="slash">/</span>bulgwang</span>
-        <span class="name">불광천 지금</span>
-        <span class="desc">불광천 둑이 몇 년에 한 번 오는 홍수부터 넘치는지, 지금 수위에서 얼마나 남았는지 지도로 보여 줍니다.</span></span></a></li>
-      <li><a class="row" href="/code-flashcards/" style="--c:#2F9E74">
-        <img class="shot" src="/img/code-flashcards.webp" width="1200" height="750" alt="" loading="lazy">
-        <span><span class="path"><span class="slash">/</span>code-flashcards</span>
-        <span class="name">코드 플래시카드</span>
-        <span class="desc">코드나 노트북, 문서에 빈칸을 뚫어 외웁니다. 틀린 빈칸은 맞힐 때까지 다시 나옵니다.</span></span></a></li>
-      <li><a class="row" href="/vocab-flashcards/" style="--c:#6D78E0">
-        <img class="shot" src="/img/vocab-flashcards.webp" width="1200" height="750" alt="" loading="lazy">
-        <span><span class="path"><span class="slash">/</span>vocab-flashcards</span>
-        <span class="name">영단어 플래시카드</span>
-        <span class="desc">단어장 PDF를 올리면 단어를 뽑아 예문 빈칸과 오지선다 문제로 만듭니다.</span></span></a></li>
-      <li><a class="row" href="/chem-flashcards/" style="--c:#1E9AA3">
-        <img class="shot" src="/img/chem-flashcards.webp" width="1200" height="750" alt="" loading="lazy">
-        <span><span class="path"><span class="slash">/</span>chem-flashcards</span>
-        <span class="name">유기화합물 명명법 연습</span>
-        <span class="desc">구조식을 보고 이름을 쓰면 어디서 왜 틀렸는지 짚어 줍니다.</span></span></a></li>
     </ul>
   </main>
 </div>
