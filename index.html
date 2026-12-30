@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kyoohan</title>
-<meta name="description" content="Kyoohan이 만든 프로젝트. FULL STACK 교재, 불광천 홍수 지도, 기후 퀴즈 게임, 하나고 5B 리그.">
+<meta name="description" content="Kyoohan이 만든 프로젝트. FULL STACK 교재, 불광천 홍수 지도, 기후 퀴즈 게임.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F9FAFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
@@ -76,7 +76,6 @@ h2 span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-re
   .full .desc{grid-column:2;grid-row:1/3}
   .tall{grid-column:1/6}
   .low{grid-column:7/-1;margin-top:clamp(96px,17vw,264px)}
-  .late{grid-column:3/-1}
 }
 
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-md);margin-top:clamp(120px,16vw,240px);padding-block:var(--space-lg) calc(var(--space-lg) + env(safe-area-inset-bottom));color:var(--color-sub)}
@@ -102,7 +101,7 @@ h2 span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-re
       <h1><span><img class="chip" src="/img/chip-book.webp" width="360" height="198" alt="">교재,</span> <span><img class="chip" src="/img/chip-game.webp" width="360" height="198" alt="">게임,</span> <span><img class="chip" src="/img/chip-map.webp" width="360" height="198" alt="">지도를</span> <span>만듭니다.</span></h1>
       <p>직접 만든 프로젝트를 모아 둔 곳입니다.</p>
     </section>
-    <!-- 새 프로젝트: li를 복사해 주소, 그림, 이름, 설명을 바꾼다. 자리는 full(전체), tall(왼쪽 좁게), low(오른쪽 아래로), late(오른쪽 넓게) 중에서 고른다 -->
+    <!-- 새 프로젝트: li를 복사해 주소, 그림, 이름, 설명을 바꾼다. 자리는 full(전체), tall(왼쪽 좁게), low(오른쪽 아래로) 중에서 고른다 -->
     <ul class="works">
       <li class="full"><a class="work" href="/fullstack/">
         <span class="frame"><img src="/img/fullstack.webp" width="2400" height="1500" alt="" fetchpriority="high"></span>
@@ -119,11 +118,6 @@ h2 span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-re
         <div class="cap"><h2><span>기후 원인 대작전</span></h2>
         <p class="desc">기후변화의 원인을 빨리 골라 병사를 늘리고 보스 셋을 이기는 3D 퀴즈 게임입니다. 한 판에 3분쯤 걸립니다.</p>
         <p class="url">kyoohan.github.io/climate</p></div></a></li>
-      <li class="late"><a class="work" href="/hana5b-league/">
-        <span class="frame"><img src="/img/hana5b-league.webp" width="2000" height="1250" alt="" loading="lazy"></span>
-        <div class="cap"><h2><span>하나고 5B 리그</span></h2>
-        <p class="desc">AI나 친구와 겨루는 격투 게임입니다. 1:1, 2:2 팀전, 16명까지 하는 토너먼트가 있습니다.</p>
-        <p class="url">kyoohan.github.io/hana5b-league</p></div></a></li>
     </ul>
   </main>
   <footer class="end">
